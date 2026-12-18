@@ -1,0 +1,83 @@
+active_model: vit_small
+prediction_fusion: checkpoints/b0_convnext_vit_small
+device: auto
+common:
+  training:
+    seed: 3407
+    workers: 0
+    amp: true
+  data:
+    horizontal_flip: 0.0
+models:
+
+  efficientnet_b0:
+    model:
+      pretrained: true
+      hidden_dim: 256
+      dropout: [0.4, 0.2]
+    training:
+      batch_size: 64
+      epochs: 15
+      patience: 5
+      warmup: 0
+      cosine_min_lr: 1.0e-06
+      label_smoothing: 0.05
+    optimizer:
+      name: AdamW
+      lr: 0.001
+      weight_decay: 0.0001
+    data:
+      image_size: 224
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+  convnext_tiny:
+    model:
+      pretrained: true
+    training:
+      batch_size: 32
+      epochs: 30
+      patience: 8
+      warmup: 2
+      cosine_min_lr: 1.0e-06
+      label_smoothing: 0.0
+    optimizer:
+      name: AdamW
+      lr: 5.0e-05
+      head_lr: 0.0003
+      weight_decay: 0.01
+    data:
+      image_size: 224
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+
+  vit_small:
+    model:
+      pretrained: true
+    training:
+      seed: 42
+      workers: 0
+      pin_memory: true
+      amp: true
+      batch_size: 8  # 本机配置，服务器训练记录为 128
+      epochs: 20
+      patience: 0
+      monitor: real_f1
+      warmup: 0
+      label_smoothing: 0.0
+    optimizer:
+      name: AdamW
+      lr: 3.0e-05
+      weight_decay: 0.0001
+    data:
+      reference_transforms: true
+      image_size: 224
+      horizontal_flip: 0.5
+      color_jitter:
+        p: 0.3
+        brightness: 0.15
+        contrast: 0.15
+        saturation: 0.1
+        hue: 0.02
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
