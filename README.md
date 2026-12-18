@@ -5,6 +5,7 @@
 
 生成的项目根目录的 submission.csv 是正式提交文件。模型权重保存在 checkpoints/b0_convnext_vit_small 下。
 测试图片位于 Dataset/AIGC-IMG/test/images，提交模板为 Dataset/sample_submission.csv。
+
 -------------------------------------------------------
 ## 从训练开始复现
 
